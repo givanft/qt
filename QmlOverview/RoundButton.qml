@@ -1,0 +1,29 @@
+import QtQuick
+import QtQuick.Controls
+
+Item{
+    id: root
+    
+    property int size: 100
+    property color color: "lightgray"
+    property string text: caption.text
+    
+    signal clicked()
+    
+    width: size
+    height: size
+    
+    Rectangle {
+        anchors.fill: parent
+        radius: size / 2
+        color: mouseArea.containsPress ? Qt.darker(root.color, 1.2) : root.color
+        
+        MouseArea{
+            id: mouseArea
+            anchors.fill: parent
+            onClicked: {
+                root.clicked();
+            }
+        }
+    }
+}
